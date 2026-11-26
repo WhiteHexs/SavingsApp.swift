@@ -1,0 +1,45 @@
+name: Build IPA
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - name: Lay ma nguon
+        uses: actions/checkout@v4
+
+      - name: Cai XcodeGen
+        run: brew install xcodegen
+
+      - name: Tao project Xcode
+        run: xcodegen generate
+
+      - name: Build khong ky
+        run: |
+          xcodebuild \
+            -project TietKiem.xcodeproj \
+            -scheme TietKiem \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Dong goi IPA
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/TietKiem.app Payload/
+          zip -qry TietKiem.ipa Payload
+
+      - name: Tai file IPA len
+        uses: actions/upload-artifact@v4
+        with:
+          name: TietKiem-ipa
+          path: TietKiem.ipa
