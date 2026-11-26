@@ -1,0 +1,29 @@
+name: TietKiem
+targets:
+  TietKiem:
+    type: application
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources:
+      - SavingsApp.swift
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Tiết Kiệm
+        CFBundleDevelopmentRegion: vi
+        CFBundleLocalizations:
+          - vi
+          - en
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.tietkiem
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
